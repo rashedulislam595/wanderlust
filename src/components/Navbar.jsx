@@ -1,17 +1,21 @@
+'use client'
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import React from 'react';
 import { CgProfile } from 'react-icons/cg';
 
 const Navbar = () => {
+    const isActive = usePathname()
+    
     return (
         <div className='bg-white shadow-sm sticky top-0 z-10'>
             <div className='flex justify-between items-center w-11/12 mx-auto p-5'>
                 <ul className='flex gap-3 items-center'>
-                    <li><Link href={'/'}>Home</Link></li>
-                    <li><Link href={'/destination'}>Destination</Link></li>
-                    <li><Link href={'/my-booking'}>My Booking</Link></li>
-                    <li><Link href={'/admin'}>Admin</Link></li>
+                    <li><Link href={'/'} className={`${isActive ==="/"?"border-b-2 border-b-green-500 text-green-600":""}`}>Home</Link></li>
+                    <li><Link href={'/destination'} className={`${isActive ==="/destination"?"border-b-2 border-b-green-500 text-green-600":""}`}>Destination</Link></li>
+                    <li><Link href={'/my-booking'} className={`${isActive ==="/my-booking"?"border-b-2 border-b-green-500 text-green-600":""}`}>My Booking</Link></li>
+                    <li><Link href={'/admin'} className={`${isActive ==="/admin"?"border-b-2 border-b-green-500 text-green-600":""}`}>Admin</Link></li>
                 </ul>
 
                 <div>
